@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class Game {
     private Board $board;
     private PieceColor $currentPlayer;
@@ -43,14 +45,14 @@ class Game {
         // 4. Vérifier le déplacement via la pièce
         $canMove = $piece->canMove($this->board, $to);
 
-        // 5. Lever les exceptions appropriées si canMove() a échoué
+        // 5-6. Lever InvalidMoveException si le déplacement est invalide
         if (!$canMove) {
-            // Vérifier en premier s'il y a un allié sur la case cible
+            // Cas particulier : si la case cible contient un allié → OccupiedByAllyException (étape 7)
             $targetPiece = $this->board->getPieceAt($to);
             if ($targetPiece !== null && $targetPiece->getColor() === $this->currentPlayer) {
                 throw new OccupiedByAllyException("La case cible " . $to->toKey() . " est occupée par un allié.");
             }
-            // Sinon, c'est un déplacement invalide général
+            // Cas général : forme ou chemin invalide → InvalidMoveException (étape 6)
             throw new InvalidMoveException("Déplacement invalide de " . $from->toKey() . " vers " . $to->toKey());
         }
 

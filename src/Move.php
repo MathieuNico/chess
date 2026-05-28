@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class Move {
     private Position $from;
     private Position $to;

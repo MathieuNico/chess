@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 final class Rook extends Piece {
 
     public function __construct(PieceColor $color, Position $position) {

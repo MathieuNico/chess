@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 abstract class Piece implements Renderable {
     protected PieceColor $color;
     protected Position $position;

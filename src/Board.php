@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class Board implements Renderable {
     private array $pieces = [];
 

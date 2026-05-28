@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // Autoloader pour charger automatiquement toutes les classes du projet Chess
 spl_autoload_register(function ($class) {
     $paths = [

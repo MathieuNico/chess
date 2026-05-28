@@ -1,4 +1,4 @@
-# AJOUTEZ UN README !!!
+# TP POO Avancée – Moteur d'Échecs PHP
 
 Ce fichier liste l'état d'avancement des fonctionnalités implémentées dans le cadre du TP de Programmation Orientée Objet avancée en PHP.
 

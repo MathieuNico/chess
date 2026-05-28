@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 class PieceFactory {
     public function create(PieceType $type, PieceColor $color, Position $position): Piece {
         return match ($type) {
