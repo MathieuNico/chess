@@ -54,8 +54,47 @@ class Game {
             throw new InvalidMoveException("Déplacement invalide de " . $from->toKey() . " vers " . $to->toKey());
         }
 
-        // 6. Déplacer la pièce via Board
+        // --- BONUS 1 : Interdiction de mettre ou laisser son propre roi en échec ---
+        $originalPosition = $piece->getPosition();
+        $capturedPiece = $this->board->getPieceAt($to);
+
+        // Simulation temporaire du coup
+        $this->board->removePieceAt($from);
+        if ($capturedPiece !== null) {
+            $this->board->removePieceAt($to);
+        }
+        $piece->setPosition($to);
+        $this->board->placePiece($piece);
+
+        // Évaluation de l'état d'échec pour le joueur courant
+        $isStillInCheck = $this->isCheck($this->currentPlayer);
+
+        // Rétablissement de l'état initial
+        $this->board->removePieceAt($to);
+        $piece->setPosition($originalPosition);
+        $this->board->placePiece($piece);
+        if ($capturedPiece !== null) {
+            $this->board->placePiece($capturedPiece);
+        }
+
+        // Si le coup place ou laisse le roi en échec, on le refuse
+        if ($isStillInCheck) {
+            throw new InvalidMoveException("Coup interdit : ce déplacement met ou laisse votre roi en échec.");
+        }
+
+        // 6. Déplacer la pièce via Board (physiquement et définitivement)
         $this->board->movePiece($from, $to);
+
+        // --- BONUS 2 : Promotion automatique du pion en Reine lorsqu'il atteint la dernière ligne ---
+        $movedPiece = $this->board->getPieceAt($to);
+        if ($movedPiece !== null && $movedPiece->getType() === PieceType::PAWN) {
+            $promotionRow = ($movedPiece->getColor() === PieceColor::WHITE) ? 0 : 7;
+            if ($to->getRow() === $promotionRow) {
+                $this->board->removePieceAt($to);
+                $queen = $this->pieceFactory->create(PieceType::QUEEN, $movedPiece->getColor(), $to);
+                $this->board->placePiece($queen);
+            }
+        }
 
         // 7. Changer le joueur courant
         $this->switchPlayer();
@@ -118,7 +157,7 @@ class Game {
             $piece = $this->pieceFactory->create($row0Types[$col], PieceColor::WHITE, $pos);
             $this->board->placePiece($piece);
         }
-      }
+    }
 
     private function switchPlayer(): void {
         $this->currentPlayer = $this->currentPlayer->opposite();
